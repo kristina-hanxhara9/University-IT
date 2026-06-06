@@ -1,0 +1,51 @@
+# Channel classification config for the UK
+# Keywords derived from EDA (discrimination_score >= 0.85, freq >= 3)
+# Rule tiers (highest precision first):
+#   Tier 1 (HIGH)   - SIC + keyword AGREE on same channel
+#   Tier 2 (MEDIUM) - SIC alone is strong
+#   Tier 3 (LOW)    - Keyword unambiguous match
+
+country: UK
+api_base: https://api.company-information.service.gov.uk
+
+sheets:
+  Plumbing-merchants: plumbing_merchants
+  Stationers: stationers
+  DIY-stores: diy_stores
+
+channels:
+  plumbing_merchants:
+    label: Plumbing Merchants
+    colour: "#2196F3"
+    keywords:
+      - plumbing
+      - plumb
+      - heating
+      - bathroom
+      - gas
+
+  stationers:
+    label: Stationers
+    colour: "#FF9800"
+    keywords:
+      - stationers
+      - stationery
+      - office
+      - printers
+      - paper
+
+  diy_stores:
+    label: DIY Stores
+    colour: "#4CAF50"
+    keywords:
+      - builders
+      - flooring
+      - tile
+      - diy
+      - paints
+      - tools
+      - hardware
+
+rules:
+  sic_confidence_threshold: 0.80   # Tier 2 - SIC alone needs this much confidence
+  sic_lenient_threshold: 0.50      # Tier 1 - SIC + keyword combined, lower OK
